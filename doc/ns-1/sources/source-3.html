@@ -1,0 +1,191 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > PartieMultiJoueurs</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">bowling</a>
+</div>
+
+<h1>Coverage Summary for Class: PartieMultiJoueurs (bowling)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">PartieMultiJoueurs</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (5/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (20/20)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (37/37)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package bowling;
+&nbsp;
+&nbsp;import java.util.LinkedHashMap;
+&nbsp;import java.util.Map;
+&nbsp;
+&nbsp;/**
+&nbsp; * Partie de bowling pour plusieurs joueurs.
+&nbsp; * Délègue le calcul du score de chaque joueur à une {@link PartieMonoJoueur}.
+&nbsp; */
+<b class="fc">&nbsp;public class PartieMultiJoueurs implements IPartieMultiJoueurs {</b>
+&nbsp;
+&nbsp;	private static final String PARTIE_TERMINEE = &quot;Partie terminée&quot;;
+&nbsp;
+<b class="fc">&nbsp;	private final Map&lt;String, PartieMonoJoueur&gt; parties = new LinkedHashMap&lt;&gt;();</b>
+&nbsp;	private String[] joueurs;
+&nbsp;	private int indexJoueurCourant;
+<b class="fc">&nbsp;	private boolean demarree = false;</b>
+<b class="fc">&nbsp;	private boolean terminee = false;</b>
+&nbsp;
+&nbsp;	@Override
+&nbsp;	public String demarreNouvellePartie(String[] nomsDesJoueurs) throws IllegalArgumentException {
+<b class="fc">&nbsp;		if (nomsDesJoueurs == null || nomsDesJoueurs.length == 0) {</b>
+<b class="fc">&nbsp;			throw new IllegalArgumentException(&quot;Il faut au moins un joueur&quot;);</b>
+&nbsp;		}
+<b class="fc">&nbsp;		Map&lt;String, PartieMonoJoueur&gt; nouvelles = new LinkedHashMap&lt;&gt;();</b>
+<b class="fc">&nbsp;		for (String nom : nomsDesJoueurs) {</b>
+<b class="fc">&nbsp;			if (nom == null || nouvelles.put(nom, new PartieMonoJoueur()) != null) {</b>
+<b class="fc">&nbsp;				throw new IllegalArgumentException(&quot;Nom de joueur invalide ou en double&quot;);</b>
+&nbsp;			}
+&nbsp;		}
+<b class="fc">&nbsp;		parties.clear();</b>
+<b class="fc">&nbsp;		parties.putAll(nouvelles);</b>
+<b class="fc">&nbsp;		joueurs = nomsDesJoueurs.clone();</b>
+<b class="fc">&nbsp;		indexJoueurCourant = 0;</b>
+<b class="fc">&nbsp;		terminee = false;</b>
+<b class="fc">&nbsp;		demarree = true;</b>
+<b class="fc">&nbsp;		return messageProchainTir();</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	@Override
+&nbsp;	public String enregistreLancer(int nombreDeQuillesAbattues) throws IllegalStateException {
+<b class="fc">&nbsp;		if (!demarree) {</b>
+<b class="fc">&nbsp;			throw new IllegalStateException(&quot;La partie n&#39;est pas démarrée&quot;);</b>
+&nbsp;		}
+<b class="fc">&nbsp;		if (terminee) {</b>
+<b class="fc">&nbsp;			throw new IllegalStateException(PARTIE_TERMINEE);</b>
+&nbsp;		}
+<b class="fc">&nbsp;		PartieMonoJoueur courante = parties.get(joueurs[indexJoueurCourant]);</b>
+<b class="fc">&nbsp;		boolean memeJoueurRejoue = courante.enregistreLancer(nombreDeQuillesAbattues);</b>
+<b class="fc">&nbsp;		if (!memeJoueurRejoue) {</b>
+<b class="fc">&nbsp;			indexJoueurCourant = (indexJoueurCourant + 1) % joueurs.length;</b>
+&nbsp;		}
+<b class="fc">&nbsp;		if (parties.values().stream().allMatch(PartieMonoJoueur::estTerminee)) {</b>
+<b class="fc">&nbsp;			terminee = true;</b>
+<b class="fc">&nbsp;			return PARTIE_TERMINEE;</b>
+&nbsp;		}
+<b class="fc">&nbsp;		return messageProchainTir();</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	@Override
+&nbsp;	public int scorePour(String nomDuJoueur) throws IllegalArgumentException {
+<b class="fc">&nbsp;		PartieMonoJoueur partie = parties.get(nomDuJoueur);</b>
+<b class="fc">&nbsp;		if (partie == null) {</b>
+<b class="fc">&nbsp;			throw new IllegalArgumentException(&quot;Joueur inconnu&quot;);</b>
+&nbsp;		}
+<b class="fc">&nbsp;		return partie.score();</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	private String messageProchainTir() {
+<b class="fc">&nbsp;		String nom = joueurs[indexJoueurCourant];</b>
+<b class="fc">&nbsp;		PartieMonoJoueur p = parties.get(nom);</b>
+<b class="fc">&nbsp;		return String.format(&quot;Prochain tir : joueur %s, tour n° %d, boule n° %d&quot;,</b>
+<b class="fc">&nbsp;				nom, p.numeroTourCourant(), p.numeroProchainLancer());</b>
+&nbsp;	}
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-16 16:38</div>
+</div>
+</body>
+</html>

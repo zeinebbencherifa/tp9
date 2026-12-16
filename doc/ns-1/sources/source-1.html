@@ -1,0 +1,174 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > DernierTour</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">bowling</a>
+</div>
+
+<h1>Coverage Summary for Class: DernierTour (bowling)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">DernierTour</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    83,3%
+  </span>
+  <span class="absValue">
+    (5/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    84,6%
+  </span>
+  <span class="absValue">
+    (11/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    81,2%
+  </span>
+  <span class="absValue">
+    (13/16)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package bowling;
+&nbsp;
+&nbsp;/**
+&nbsp; * Le 10° tour, différent de tous les autres tours : Il peut avoir trois lancers
+&nbsp; * Il n&#39;a pas de lancer suivant.
+&nbsp;  * La classe n&#39;est pas publique, sa visibilité est limitée au package
+&nbsp; */
+&nbsp;class DernierTour extends Tour {
+&nbsp;
+<b class="fc">&nbsp;	private int quillesTroisiemeLancer = 0;</b>
+&nbsp;
+<b class="fc">&nbsp;	DernierTour() {</b>
+<b class="fc">&nbsp;		this.numero = 10;</b>
+<b class="fc">&nbsp;		this.suivant = null; // Pas de tour suivant</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	@Override
+&nbsp;	void enregistreLancer(int quillesAbattues) {
+<b class="pc">&nbsp;		if (quillesAbattues &lt; 0) {</b>
+<b class="nc">&nbsp;			throw new IllegalArgumentException(&quot;Ne peut pas être négatif&quot;);</b>
+&nbsp;		}
+&nbsp;
+<b class="fc">&nbsp;		boulesLancees++;</b>
+<b class="pc">&nbsp;		switch (boulesLancees) {</b>
+&nbsp;			case 1:
+<b class="fc">&nbsp;				quillesAbattuesLancer1 = quillesAbattues;</b>
+&nbsp;				break;
+&nbsp;			case 2:
+<b class="fc">&nbsp;				quillesAbattuesLancer2 = quillesAbattues;</b>
+&nbsp;				break;
+&nbsp;			case 3:
+<b class="fc">&nbsp;				quillesTroisiemeLancer = quillesAbattues;</b>
+&nbsp;				break;
+&nbsp;			default:
+<b class="nc">&nbsp;				throw new IllegalStateException(&quot;Trop de lancers dans le dernier tour&quot;);</b>
+&nbsp;		}
+&nbsp;	}
+&nbsp;
+&nbsp;	@Override
+&nbsp;	int bonusPourStrike() {
+<b class="fc">&nbsp;		return quillesAbattuesLancer1 + quillesAbattuesLancer2;</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	@Override
+&nbsp;	int scoreCumule() {
+<b class="fc">&nbsp;		return quillesAbattuesLancer1 + quillesAbattuesLancer2 + quillesTroisiemeLancer;</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	@Override
+&nbsp;	public boolean estTermine() {
+<b class="pc">&nbsp;		return (estUnStrike() || estUnSpare()) ? (boulesLancees == 3) : (boulesLancees == 2);</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	@Override
+&nbsp;	public String toString() {
+<b class="nc">&nbsp;		return super.toString() + &quot;, Troisième lancer: &quot; + quillesTroisiemeLancer;</b>
+&nbsp;	}
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-16 16:38</div>
+</div>
+</body>
+</html>

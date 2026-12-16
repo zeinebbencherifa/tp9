@@ -1,0 +1,260 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Tour</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">bowling</a>
+</div>
+
+<h1>Coverage Summary for Class: Tour (bowling)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Tour</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    92,3%
+  </span>
+  <span class="absValue">
+    (12/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    76,7%
+  </span>
+  <span class="absValue">
+    (23/30)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    84,6%
+  </span>
+  <span class="absValue">
+    (33/39)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package bowling;
+&nbsp;
+&nbsp;/**
+&nbsp; * Correspond à un tour &quot;normal&quot; du jeu, constitué de 1 ou 2 lancers
+&nbsp; * Connait son tour suivant, pour calculer le bonus éventuel
+&nbsp; * pour le strike ou le spare.
+&nbsp; */
+&nbsp;public class Tour {
+&nbsp;
+&nbsp;	protected int numero;
+<b class="fc">&nbsp;	protected int quillesAbattuesLancer1 = 0;</b>
+<b class="fc">&nbsp;	protected int quillesAbattuesLancer2 = 0;</b>
+<b class="fc">&nbsp;	protected int boulesLancees = 0;</b>
+&nbsp;
+&nbsp;	protected Tour suivant;
+&nbsp;	
+<b class="fc">&nbsp;	protected Tour() {</b>
+&nbsp;		// Vide pour l&#39;héritage
+&nbsp;	}
+&nbsp;
+&nbsp;	/**
+&nbsp;	 * Crée un nouveau tour
+&nbsp;	 * @param number : numéro de ce tour
+&nbsp;	 * @param next : le tour suivant
+&nbsp;	 */
+<b class="fc">&nbsp;	public Tour(int number, Tour next) {</b>
+<b class="pc">&nbsp;		if (number &lt; 1 || number &gt; 9) {</b>
+<b class="nc">&nbsp;			throw new IllegalArgumentException(&quot;Les tours normaux sont numérotés de 1 to 9&quot;);</b>
+&nbsp;		}
+<b class="pc">&nbsp;		if (next == null) {</b>
+<b class="nc">&nbsp;			throw new IllegalArgumentException(&quot;Les tours normaux doivent avoir un suivant&quot;);</b>
+&nbsp;		}
+&nbsp;
+<b class="fc">&nbsp;		numero = number;</b>
+<b class="fc">&nbsp;		suivant = next;</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	/**
+&nbsp;	 * Combien de boules ont été lancées dans ce tour ?
+&nbsp;	 * @return the number of balls already thrown in this frame
+&nbsp;	 **/
+&nbsp;	public int getBoulesLancees() {
+<b class="fc">&nbsp;		return boulesLancees;</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	/**
+&nbsp;	 * Numéro de ce tour
+&nbsp;	 * @return le numéro de ce tour
+&nbsp;	 */
+&nbsp;	public int getNumero() {
+<b class="fc">&nbsp;		return numero;</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	/**
+&nbsp;	 * Est-ce que ce tour est terminé ?
+&nbsp;	 * @return vrai si ce tour est fini, faux sinon
+&nbsp;	 */
+&nbsp;	public boolean estTermine() {
+<b class="fc">&nbsp;		return estUnStrike() || (boulesLancees == 2);</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	/**
+&nbsp;	 * enregistrer le résultat d&#39;un lancer
+&nbsp;	 *
+&nbsp;	 * @param combien : nombre de quilles abattues à ce lancer
+&nbsp;	 */
+&nbsp;	void enregistreLancer(int combien) {
+<b class="pc">&nbsp;		if (combien &lt; 0) {</b>
+<b class="nc">&nbsp;			throw new IllegalArgumentException(&quot;Ne peut pas être négatif&quot;);</b>
+&nbsp;		}
+<b class="pc">&nbsp;		if ((combien + quillesAbattuesLancer1) &gt; 10) {</b>
+<b class="nc">&nbsp;			throw new IllegalArgumentException(&quot;Max 10 points dans un tour&quot;);</b>
+&nbsp;		}
+<b class="pc">&nbsp;		if (boulesLancees &gt; 1) {</b>
+<b class="nc">&nbsp;			throw new IllegalStateException(&quot;Max 2 boules dans un tour normal&quot;);</b>
+&nbsp;		}
+&nbsp;
+<b class="fc">&nbsp;		boulesLancees++;</b>
+<b class="fc">&nbsp;		if (boulesLancees == 1) {</b>
+<b class="fc">&nbsp;			quillesAbattuesLancer1 = combien;</b>
+<b class="pc">&nbsp;		} else if (boulesLancees == 2) {</b>
+<b class="fc">&nbsp;			quillesAbattuesLancer2 = combien;</b>
+&nbsp;		}
+&nbsp;	}
+&nbsp;
+&nbsp;	/**
+&nbsp;	 * @return vrai si ce tour est un strike, faux sinon
+&nbsp;	 */
+&nbsp;	boolean estUnStrike() {
+<b class="fc">&nbsp;		return quillesAbattuesLancer1 == 10;</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	/**
+&nbsp;	 * @return vrai si ce tour est un spare, faux sinon
+&nbsp;	 */
+&nbsp;	boolean estUnSpare() {
+<b class="fc">&nbsp;		return (quillesAbattuesLancer1 + quillesAbattuesLancer2) == 10;</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	/**
+&nbsp;	 * @return le bonus accordé par ce tour en cas de spare au tour précédent
+&nbsp;	 */
+&nbsp;	int bonusPourSpare() {
+<b class="fc">&nbsp;		return quillesAbattuesLancer1;</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	/**
+&nbsp;	 * @return le bonus accordé par ce tour en cas de strike au tour précédent
+&nbsp;	 */
+&nbsp;	int bonusPourStrike() {
+<b class="fc">&nbsp;		if (estUnStrike()) {</b>
+<b class="fc">&nbsp;			return quillesAbattuesLancer1 + suivant.bonusPourSpare();</b>
+&nbsp;		} else {
+<b class="fc">&nbsp;			return quillesAbattuesLancer1 + quillesAbattuesLancer2;</b>
+&nbsp;		}
+&nbsp;	}
+&nbsp;
+&nbsp;	/**
+&nbsp;	 * @return le score réalisé à partir de ce tour en tenant compte des bonus éventuels
+&nbsp;	 */
+&nbsp;	int scoreCumule() {
+&nbsp;		int scoreDeCeTour;
+<b class="fc">&nbsp;		if (estUnStrike()) {</b>
+<b class="fc">&nbsp;			scoreDeCeTour = 10 + suivant.bonusPourStrike();</b>
+<b class="fc">&nbsp;		} else if (estUnSpare()) {</b>
+<b class="fc">&nbsp;			scoreDeCeTour = 10 + suivant.bonusPourSpare();</b>
+&nbsp;		} else {
+<b class="fc">&nbsp;			scoreDeCeTour = quillesAbattuesLancer1 + quillesAbattuesLancer2;</b>
+&nbsp;		}
+<b class="fc">&nbsp;		return scoreDeCeTour + suivant.scoreCumule();</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	/**
+&nbsp;	 * @return le tour suivant ce tour
+&nbsp;	 */
+&nbsp;	Tour getSuivant() {
+<b class="fc">&nbsp;		return suivant;</b>
+&nbsp;	}
+&nbsp;
+&nbsp;	@Override
+&nbsp;	public String toString() {
+<b class="nc">&nbsp;		return &quot;Tour# &quot; + numero + &quot;, premier Lancer: &quot; + quillesAbattuesLancer1 + &quot;, secondLancer: &quot; + quillesAbattuesLancer2;</b>
+&nbsp;	}
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-16 16:38</div>
+</div>
+</body>
+</html>

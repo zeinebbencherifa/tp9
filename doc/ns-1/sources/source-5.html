@@ -1,0 +1,105 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > IPartieMultiJoueurs</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">bowling</a>
+</div>
+
+<h1>Coverage Summary for Class: IPartieMultiJoueurs (bowling)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+</tr>
+<tr>
+  <td class="name">IPartieMultiJoueurs</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package bowling;
+&nbsp;
+&nbsp;/**
+&nbsp; * Interface pour une partie de bowling pour plusieurs joueurs
+&nbsp; * @author rbastide
+&nbsp; */
+&nbsp;public interface IPartieMultiJoueurs {
+&nbsp;	
+&nbsp;	/**
+&nbsp;	 * Démarre une nouvelle partie pour un groupe de joueurs
+&nbsp;	 * @param nomsDesJoueurs un tableau des noms de joueurs (il faut au moins un joueur)
+&nbsp;	 * @return une chaîne de caractères indiquant le prochain joueur,
+&nbsp;	 * de la forme &quot;Prochain tir : joueur Bastide, tour n° 1, boule n° 1&quot;
+&nbsp;	 * @throws java.lang.IllegalArgumentException si le tableau est vide ou null
+&nbsp;	 */
+&nbsp;	public String demarreNouvellePartie(String[] nomsDesJoueurs) throws IllegalArgumentException ;
+&nbsp;	
+&nbsp;	/**
+&nbsp;	 * Enregistre le nombre de quilles abattues pour le joueur courant, dans le tour courant, pour la boule courante
+&nbsp;	 * @param nombreDeQuillesAbattues : nombre de quilles abattue à ce lancer
+&nbsp;	 * @return une chaîne de caractères indiquant le prochain joueur,
+&nbsp;	 * de la forme &quot;Prochain tir : joueur Bastide, tour n° 5, boule n° 2&quot;,
+&nbsp;	 * ou bien &quot;Partie terminée&quot; si la partie est terminée.
+&nbsp;	 * @throws java.lang.IllegalStateException si la partie n&#39;est pas démarrée.
+&nbsp;	 */
+&nbsp;	public String enregistreLancer(int nombreDeQuillesAbattues) throws IllegalStateException;
+&nbsp;	
+&nbsp;	/**
+&nbsp;	 * Donne le score pour le joueur playerName
+&nbsp;	 * @param nomDuJoueur le nom du joueur recherché
+&nbsp;	 * @return le score pour ce joueur
+&nbsp;	 * @throws IllegalArgumentException si nomDuJoueur ne joue pas dans cette partie
+&nbsp;	 */
+&nbsp;	public int scorePour(String nomDuJoueur) throws IllegalArgumentException;
+&nbsp;	
+&nbsp;	
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-16 16:38</div>
+</div>
+</body>
+</html>
